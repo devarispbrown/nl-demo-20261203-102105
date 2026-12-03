@@ -1,0 +1,40 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test")
+
+rust_library(
+    name = "api_lib",
+    srcs = glob(
+        ["src/**/*.rs"],
+        exclude = ["src/main.rs"],
+    ),
+    crate_name = "api",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//crates/telemetry",
+        "@crates//:axum",
+        "@crates//:image",
+        "@crates//:serde",
+        "@crates//:serde_json",
+        "@crates//:tokio",
+        "@crates//:tower-http",
+        "@crates//:tracing",
+    ],
+)
+
+rust_test(
+    name = "api_test",
+    crate = ":api_lib",
+    deps = ["@crates//:tower"],
+)
+
+rust_binary(
+    name = "api",
+    srcs = ["src/main.rs"],
+    deps = [
+        ":api_lib",
+        "@crates//:anyhow",
+        "@crates//:axum",
+        "@crates//:tokio",
+        "@crates//:tracing",
+        "@crates//:tracing-subscriber",
+    ],
+)

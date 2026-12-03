@@ -1,0 +1,6 @@
+common --sandbox_default_allow_network=false
+common --incompatible_strict_action_env
+# Light optimization (opt-level 1) for every Rust crate: planning and simulation
+# code runs at usable speed. Full -c opt measured 845 s cold on a 4-vCPU runner
+# (workspace-checks run 46785397712), above the demo's 6-10 min budget.
+build --@rules_rust//rust/settings:extra_rustc_flag=-Copt-level=1

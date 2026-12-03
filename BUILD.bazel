@@ -1,0 +1,2 @@
+# Root package. crate_universe resolves //:MODULE.bazel, which needs this file.
+exports_files(["MODULE.bazel"])

@@ -1,0 +1,36 @@
+# Third-party dependencies for the Bazel build. Only crate_universe reads this
+# manifest; the workspace's own crates are built by rules_rust BUILD files.
+[package]
+name = "third_party"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+anyhow = "1"
+approx = "0.5"
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio"] }
+bytes = "1"
+clap = { version = "4", features = ["derive"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "tiff", "webp", "gif", "bmp", "rayon"] }
+k = "0.32"
+nalgebra = "0.34"
+parry2d-f64 = "0.26"
+polars = { version = "0.53", default-features = false, features = ["lazy", "fmt", "dtype-full"] }
+prost = "0.14"
+rand = "0.9"
+rand_chacha = "0.9"
+rapier3d = "0.32"
+rayon = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "time"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["compression-br", "compression-deflate", "compression-gzip", "trace", "cors", "timeout"] }
+tracing = "0.1"
+urdf-rs = "0.9"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }

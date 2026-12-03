@@ -1,0 +1,20 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+rust_library(
+    name = "planner",
+    srcs = glob(["src/**/*.rs"]),
+    visibility = ["//visibility:public"],
+    deps = [
+        "@crates//:nalgebra",
+        "@crates//:parry2d-f64",
+        "@crates//:rand",
+        "@crates//:rand_chacha",
+        "@crates//:rayon",
+    ],
+)
+
+rust_test(
+    name = "planner_test",
+    crate = ":planner",
+    deps = ["@crates//:approx"],
+)

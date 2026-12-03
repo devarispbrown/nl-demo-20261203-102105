@@ -1,0 +1,12 @@
+agent-probe 2026-12-01T23:41:36Z host=nativelink-shared-cache-dpb.fly.dev port=8443
+sandbox: Linux x86_64; user=runner; hostname=runnervm0j63q
+[PASS] credentials            client CN = copilot, expires Dec 31 23:13:54 2026 GMT
+[INFO] proxy                  no proxy variables set
+[PASS] dns                    168.220.86.66
+[PASS] tcp-direct             connected in 24.1 ms
+[SKIP] tcp-via-proxy          no proxy
+[PASS] tls-end-to-end         issuer=CN = nativelink-shared-cache fly CA; verify=0 (ok); alpn=h2
+[PASS] grpc-mtls              GetCapabilities grpc-status=0 (HTTP/2 200 , 31 bytes)
+[PASS] bazel                  direct; pass1 hits=7/7 pass2 hits=7/7
+VERDICT: PASS
+result file: /tmp/probe-agent.txt

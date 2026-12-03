@@ -1,0 +1,14 @@
+# Bazel
+bazel-*
+.bazelrc.user
+
+# Rust
+target/
+**/*.rs.bk
+
+# Secrets
+.env*
+*.pem
+*.key
+
+.DS_Store

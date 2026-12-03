@@ -1,0 +1,52 @@
+"""nativelink-demo-rust: a small robotics-style service built with Bazel.
+
+Versions pinned in nativelink-shared-cache docs/RECON.md Q4 (2026-12-01).
+"""
+
+module(name = "nativelink_demo_rust")
+
+bazel_dep(name = "rules_rust", version = "0.75.0")
+bazel_dep(name = "rules_cc", version = "0.2.29")
+bazel_dep(name = "platforms", version = "1.1.0")
+
+# Hermetic Rust toolchain. 1.99.1 is rules_rust 0.75.0's DEFAULT_RUST_VERSION
+# (rust/private/common.bzl:34) and has shas for both exec platforms we use
+# (rust/private/known_shas.bzl).
+rust = use_extension("@rules_rust//rust:extensions.bzl", "rust")
+rust.toolchain(
+    edition = "2021",
+    versions = ["1.99.1"],
+)
+use_repo(rust, "rust_toolchains")
+
+register_toolchains("@rust_toolchains//:all")
+
+# Third-party crates, resolved from a pinned Cargo.lock.
+# crate.from_cargo: rules_rust crate_universe/extensions.bzl @ 0.75.0.
+crate = use_extension("@rules_rust//crate_universe:extensions.bzl", "crate")
+crate.from_cargo(
+    name = "crates",
+    cargo_lockfile = "//third_party:Cargo.lock",
+    manifests = ["//third_party:Cargo.toml"],
+    supported_platform_triples = [
+        "x86_64-unknown-linux-gnu",
+        "aarch64-apple-darwin",
+    ],
+)
+
+# psm (via polars -> stacker) compiles assembly with the cc crate. Without a
+# prefix map the object file embeds the absolute execroot path, so its output
+# and every downstream action digest change with the output base (found by
+# scripts/determinism_check.sh in CI). rules_rust replaces ${pwd} with the
+# execroot (cargo/private/cargo_build_script_runner/bin.rs:155 @ 0.75.0);
+# the doubled dollar escapes Bazel's Make-variable expansion.
+crate.annotation(
+    build_script_env = {
+        "ASMFLAGS": "-ffile-prefix-map=$${pwd}=.",
+        "CFLAGS": "-ffile-prefix-map=$${pwd}=.",
+    },
+    crate = "psm",
+    repositories = ["crates"],
+)
+
+use_repo(crate, "crates")

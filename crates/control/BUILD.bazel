@@ -1,0 +1,19 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+rust_library(
+    name = "control",
+    srcs = glob(["src/**/*.rs"]),
+    visibility = ["//visibility:public"],
+    deps = [
+        "//crates/planner",
+        "@crates//:k",
+        "@crates//:nalgebra",
+        "@crates//:urdf-rs",
+    ],
+)
+
+rust_test(
+    name = "control_test",
+    crate = ":control",
+    deps = ["@crates//:approx"],
+)

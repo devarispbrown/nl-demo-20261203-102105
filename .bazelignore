@@ -1,0 +1,2 @@
+# Separate Bazel workspace used by the agent probe.
+scripts/agent-probe/ws
